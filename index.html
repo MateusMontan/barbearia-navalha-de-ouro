@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Navalha de Ouro (site de demonstração)</title>
+<meta name="description" content="Exemplo de site para barbearia. Negócio fictício.">
+<style>
+  :root {
+    --fundo: #141210;
+    --painel: #1e1b18;
+    --linha: #35302a;
+    --texto: #f2ece3;
+    --suave: #b5aa9b;
+    --ouro: #d4a24c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--fundo); color: var(--texto); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+  .aviso { background: var(--ouro); color: #1a1408; text-align: center; font-size: 14px; font-weight: 600; padding: 6px 16px; }
+  .faixa { height: 8px; background: repeating-linear-gradient(135deg, #b8392f 0 14px, #f2ece3 14px 28px, #24507a 28px 42px, #f2ece3 42px 56px); }
+  .caixa { width: min(1040px, 100% - 40px); margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 20px 0; }
+  .marca { font-family: Georgia, serif; font-size: 22px; color: var(--ouro); }
+  nav a { color: var(--suave); text-decoration: none; margin-right: 20px; }
+  nav a:last-child { margin-right: 0; }
+  nav a:hover { color: var(--texto); }
+  .topo { text-align: center; padding: 80px 0 90px; }
+  h1 { font-family: Georgia, serif; font-size: clamp(36px, 7vw, 66px); line-height: 1.1; margin-bottom: 20px; }
+  h2 { font-family: Georgia, serif; font-size: 32px; color: var(--ouro); margin-bottom: 28px; text-align: center; }
+  .topo p { color: var(--suave); max-width: 520px; margin: 0 auto 32px; }
+  .botao { display: inline-block; background: var(--ouro); color: #1a1408; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1; text-decoration: none; border: 0; border-radius: 6px; padding: 16px 28px; cursor: pointer; }
+  .botao:hover { filter: brightness(1.1); }
+  section { padding: 64px 0; border-top: 1px solid var(--linha); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 18px; }
+  .item { background: var(--painel); border: 1px solid var(--linha); border-radius: 10px; padding: 22px; }
+  .item h3 { display: flex; justify-content: space-between; gap: 12px; font-size: 19px; }
+  .item h3 span { color: var(--ouro); white-space: nowrap; }
+  .item p { color: var(--suave); font-size: 15px; margin-top: 6px; }
+  table { width: min(440px, 100%); margin: 0 auto; border-collapse: collapse; }
+  td { padding: 12px 0; border-bottom: 1px solid var(--linha); }
+  td:last-child { text-align: right; color: var(--suave); }
+  .centro { text-align: center; }
+  .centro p { color: var(--suave); margin-bottom: 24px; }
+  footer { border-top: 1px solid var(--linha); color: var(--suave); text-align: center; font-size: 14px; padding: 28px 20px; }
+  #recado { margin: 16px auto 0; color: var(--ouro); min-height: 1.6em; }
+</style>
+</head>
+<body>
+  <div class="aviso">Site de demonstração · negócio, preços e endereço fictícios</div>
+  <div class="faixa"></div>
+
+  <header class="caixa">
+    <div class="marca">Navalha de Ouro</div>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#horarios">Horários</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main class="caixa">
+    <div class="topo">
+      <h1>Corte afiado,<br>conversa boa.</h1>
+      <p>Barbearia de bairro com hora marcada. Você chega, senta e é atendido, sem fila.</p>
+      <a class="botao" href="#contato">Agendar horário</a>
+    </div>
+
+    <section id="servicos">
+      <h2>Serviços</h2>
+      <div class="grade">
+        <div class="item"><h3>Corte <span>R$ 40</span></h3><p>Tesoura ou máquina, com acabamento na navalha.</p></div>
+        <div class="item"><h3>Barba <span>R$ 30</span></h3><p>Toalha quente, modelagem e hidratação.</p></div>
+        <div class="item"><h3>Corte + barba <span>R$ 60</span></h3><p>O combo completo em uma só visita.</p></div>
+        <div class="item"><h3>Sobrancelha <span>R$ 15</span></h3><p>Limpeza e alinhamento discreto.</p></div>
+      </div>
+    </section>
+
+    <section id="horarios">
+      <h2>Horários</h2>
+      <table>
+        <tr><td>Terça a sexta</td><td>9h às 19h</td></tr>
+        <tr><td>Sábado</td><td>8h às 17h</td></tr>
+        <tr><td>Domingo e segunda</td><td>Fechado</td></tr>
+      </table>
+    </section>
+
+    <section id="contato" class="centro">
+      <h2>Agende pelo WhatsApp</h2>
+      <p>Rua Exemplo, 123 · Centro · Sua Cidade</p>
+      <button class="botao" id="zap" type="button">Chamar no WhatsApp</button>
+      <div id="recado" role="status"></div>
+    </section>
+  </main>
+
+  <footer>Exemplo de portfólio. A Barbearia Navalha de Ouro não existe.</footer>
+
+<script>
+  // Para um cliente real: coloque o número com 55 + DDD (só dígitos).
+  // Vazio = modo demonstração, não abre conversa com ninguém.
+  const WHATSAPP = "";
+  const MENSAGEM = "Olá! Quero agendar um horário.";
+
+  document.getElementById("zap").addEventListener("click", () => {
+    if (WHATSAPP) {
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM)}`, "_blank", "noopener");
+    } else {
+      document.getElementById("recado").textContent =
+        "Demonstração: no site do cliente, este botão abre o WhatsApp.";
+    }
+  });
+</script>
+</body>
+</html>
