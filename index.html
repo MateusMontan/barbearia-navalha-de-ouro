@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barbearia Navalha de Ouro (site de demonstração)</title>
 <meta name="description" content="Exemplo de site para barbearia. Negócio fictício.">
+<meta name="theme-color" content="#141210">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width: 700px)">
 <style>
   :root {
     --fundo: #141210;
@@ -13,87 +18,240 @@
     --texto: #f2ece3;
     --suave: #b5aa9b;
     --ouro: #d4a24c;
+    --verde: #7fcf9a;
+    --vermelho: #f08a80;
+    --titulo: "Oswald", "Arial Narrow", Impact, sans-serif;
+    --corpo: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--fundo); color: var(--texto); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body { background: var(--fundo); color: var(--texto); font: 17px/1.6 var(--corpo); overflow-x: hidden; }
+  img { display: block; max-width: 100%; height: auto; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
   .aviso { background: var(--ouro); color: #1a1408; text-align: center; font-size: 14px; font-weight: 600; padding: 6px 16px; }
   .faixa { height: 8px; background: repeating-linear-gradient(135deg, #b8392f 0 14px, #f2ece3 14px 28px, #24507a 28px 42px, #f2ece3 42px 56px); }
   .caixa { width: min(1040px, 100% - 40px); margin: 0 auto; }
-  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 20px 0; }
-  .marca { font-family: Georgia, serif; font-size: 22px; color: var(--ouro); }
-  nav a { color: var(--suave); text-decoration: none; margin-right: 20px; }
-  nav a:last-child { margin-right: 0; }
+
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 14px 0; }
+  .marca { font-family: var(--titulo); font-weight: 600; font-size: 24px; letter-spacing: .08em; text-transform: uppercase; color: var(--ouro); }
+  nav { display: flex; gap: 4px; }
+  nav a { color: var(--suave); text-decoration: none; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; }
   nav a:hover { color: var(--texto); }
-  .topo { text-align: center; padding: 80px 0 90px; }
-  h1 { font-family: Georgia, serif; font-size: clamp(36px, 7vw, 66px); line-height: 1.1; margin-bottom: 20px; }
-  h2 { font-family: Georgia, serif; font-size: 32px; color: var(--ouro); margin-bottom: 28px; text-align: center; }
-  .topo p { color: var(--suave); max-width: 520px; margin: 0 auto 32px; }
-  .botao { display: inline-block; background: var(--ouro); color: #1a1408; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1; text-decoration: none; border: 0; border-radius: 6px; padding: 16px 28px; cursor: pointer; }
+
+  h1, h2, h3 { font-family: var(--titulo); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  h2 { font-size: clamp(30px, 5vw, 40px); line-height: 1.1; color: var(--ouro); margin-bottom: 8px; }
+  .sub { color: var(--suave); margin-bottom: 32px; max-width: 560px; }
+
+  /* Hero */
+  .topo { position: relative; width: 100%; min-height: min(78vh, 640px); display: flex; align-items: flex-end; overflow: hidden; background: #0d0b09; }
+  .topo picture, .topo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .topo img { object-fit: cover; object-position: 50% 60%; }
+  .topo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,18,16,.88) 0%, rgba(20,18,16,.6) 45%, rgba(20,18,16,0) 100%), linear-gradient(0deg, rgba(20,18,16,.8) 0%, transparent 35%); }
+  .topo .caixa { position: relative; z-index: 1; padding: 72px 0 56px; }
+  .selo { font-family: var(--titulo); font-weight: 500; letter-spacing: .22em; text-transform: uppercase; font-size: 14px; color: var(--ouro); margin-bottom: 14px; }
+  h1 { font-size: clamp(46px, 9vw, 92px); line-height: 1; margin-bottom: 20px; max-width: 9em; }
+  .topo p.lead { color: #ddd3c5; max-width: 460px; margin-bottom: 30px; font-size: 18px; }
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; background: var(--ouro); color: #1a1408; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.1; text-decoration: none; border: 0; border-radius: 4px; padding: 14px 26px; cursor: pointer; }
   .botao:hover { filter: brightness(1.1); }
-  section { padding: 64px 0; border-top: 1px solid var(--linha); }
-  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 18px; }
-  .item { background: var(--painel); border: 1px solid var(--linha); border-radius: 10px; padding: 22px; }
-  .item h3 { display: flex; justify-content: space-between; gap: 12px; font-size: 19px; }
-  .item h3 span { color: var(--ouro); white-space: nowrap; }
-  .item p { color: var(--suave); font-size: 15px; margin-top: 6px; }
-  table { width: min(440px, 100%); margin: 0 auto; border-collapse: collapse; }
-  td { padding: 12px 0; border-bottom: 1px solid var(--linha); }
-  td:last-child { text-align: right; color: var(--suave); }
+  .botao svg { width: 22px; height: 22px; flex: none; }
+
+  section { padding: 72px 0; border-top: 1px solid var(--linha); }
+  .topo + section, main > .topo { border-top: 0; }
+
+  /* Tabela de preços */
+  #servicos { display: grid; grid-template-columns: 1fr 2fr; gap: 0 48px; }
+  .cardapio { list-style: none; }
+  .cardapio li:first-child { padding-top: 4px; }
+  .cardapio li { padding: 18px 0; border-bottom: 1px solid var(--linha); }
+  .linha { display: flex; align-items: baseline; gap: 10px; }
+  .nome { font-family: var(--titulo); font-weight: 500; font-size: 24px; text-transform: uppercase; letter-spacing: .05em; }
+  .pontos { flex: 1; border-bottom: 2px dotted #6b6256; min-width: 24px; transform: translateY(-5px); }
+  .preco { font-family: var(--titulo); font-weight: 600; font-size: 26px; color: var(--ouro); white-space: nowrap; }
+  .cardapio p { color: var(--suave); font-size: 15px; margin-top: 2px; max-width: 520px; }
+  .combo { position: relative; background: var(--painel); border: 1px solid var(--ouro) !important; border-radius: 6px; padding: 20px 22px !important; margin: 10px 0; }
+  .combo .preco-velho { color: var(--suave); text-decoration: line-through; font-size: 18px; margin-right: 8px; font-weight: 400; font-family: var(--corpo); }
+  .economia { display: inline-block; background: var(--ouro); color: #1a1408; font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; margin-top: 8px; }
+
+  /* Galeria */
+  .galeria { columns: 3; column-gap: 14px; }
+  .galeria figure { break-inside: avoid; margin-bottom: 14px; position: relative; border-radius: 4px; overflow: hidden; background: var(--painel); }
+  .galeria img { width: 100%; }
+  .galeria figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 12px 10px; font-size: 14px; font-weight: 600; background: linear-gradient(0deg, rgba(10,9,8,.88), transparent); }
+  .credito { color: var(--suave); font-size: 14px; margin-top: 8px; max-width: 640px; }
+
+  /* Horários e local */
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .estado { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--linha); background: var(--painel); margin-bottom: 20px; }
+  .estado i { width: 10px; height: 10px; border-radius: 50%; background: var(--suave); }
+  .estado[data-estado="aberto"] { color: var(--verde); border-color: #2f5b40; }
+  .estado[data-estado="aberto"] i { background: var(--verde); }
+  .estado[data-estado="fechado"] { color: var(--vermelho); border-color: #6b3630; }
+  .estado[data-estado="fechado"] i { background: var(--vermelho); }
+  .estado small { font-weight: 400; color: var(--suave); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 13px 12px; border-bottom: 1px solid var(--linha); text-align: left; font-weight: 400; }
+  td:last-child { text-align: right; color: var(--suave); white-space: nowrap; }
+  tr.hoje { background: var(--painel); box-shadow: inset 4px 0 0 var(--ouro); }
+  tr.hoje th, tr.hoje td { color: var(--texto); font-weight: 700; }
+  tr.hoje th::after { content: " · hoje"; color: var(--ouro); font-weight: 600; }
+  .mapa { border: 1px solid var(--linha); border-radius: 6px; overflow: hidden; background: #1a1714; }
+  .mapa svg { display: block; width: 100%; height: auto; }
+  .mapa figcaption { padding: 14px 16px; border-top: 1px solid var(--linha); font-size: 15px; }
+  .mapa figcaption strong { display: block; }
+  .mapa figcaption span { color: var(--suave); font-size: 14px; }
+
   .centro { text-align: center; }
-  .centro p { color: var(--suave); margin-bottom: 24px; }
-  footer { border-top: 1px solid var(--linha); color: var(--suave); text-align: center; font-size: 14px; padding: 28px 20px; }
+  .centro .sub { margin-left: auto; margin-right: auto; }
   #recado { margin: 16px auto 0; color: var(--ouro); min-height: 1.6em; }
+  footer { border-top: 1px solid var(--linha); color: var(--suave); text-align: center; font-size: 14px; padding: 28px 20px; }
+
+  /* Botão fixo (celular) */
+  .sr { position: absolute; left: -9999px; }
+  .fixo { display: none; }
+  .toast { display: none; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    nav a { padding: 10px 8px; }
+    .topo { min-height: 560px; }
+    .topo::after { background: linear-gradient(0deg, rgba(20,18,16,.96) 0%, rgba(20,18,16,.78) 50%, rgba(20,18,16,.25) 100%); }
+    .topo .caixa { padding: 60px 0 40px; }
+    section { padding: 52px 0; }
+    .galeria { columns: 2; column-gap: 10px; }
+    .galeria figure { margin-bottom: 10px; }
+    #servicos { grid-template-columns: minmax(0, 1fr); }
+    nav { margin-left: -8px; }
+    .duas { grid-template-columns: 1fr; gap: 32px; }
+    .nome { font-size: 19px; white-space: nowrap; }
+    .combo .preco-velho { font-size: 15px; margin-right: 4px; }
+    .preco { font-size: 22px; }
+    footer { padding-bottom: 96px; }
+    .fixo { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(20,18,16,.96); border-top: 1px solid var(--linha); }
+    .fixo .botao { width: 100%; }
+    .toast { position: fixed; left: 16px; right: 16px; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 21; background: var(--texto); color: #1a1408; padding: 12px 16px; border-radius: 6px; font-weight: 600; font-size: 15px; }
+    .toast.ativo { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-  <div class="aviso">Site de demonstração · negócio, preços e endereço fictícios</div>
+  <div class="aviso">Site de demonstração · negócio, preços e endereço fictícios, fotos ilustrativas</div>
   <div class="faixa"></div>
 
   <header class="caixa">
     <div class="marca">Navalha de Ouro</div>
-    <nav>
+    <nav aria-label="Principal">
       <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
       <a href="#horarios">Horários</a>
       <a href="#contato">Contato</a>
     </nav>
   </header>
 
-  <main class="caixa">
+  <main>
     <div class="topo">
-      <h1>Corte afiado,<br>conversa boa.</h1>
-      <p>Barbearia de bairro com hora marcada. Você chega, senta e é atendido, sem fila.</p>
-      <a class="botao" href="#contato">Agendar horário</a>
+      <picture>
+        <source media="(max-width: 699px)" srcset="img/hero-mobile.webp" width="800" height="1000">
+        <img src="img/hero.webp" width="1600" height="1067" fetchpriority="high" alt="Cadeiras de barbeiro de couro verde e cromo sobre piso xadrez, em uma barbearia clássica (foto ilustrativa)">
+      </picture>
+      <div class="caixa">
+        <p class="selo">Barbearia de bairro</p>
+        <h1>Corte afiado, conversa boa.</h1>
+        <p class="lead">Hora marcada: você chega, senta e é atendido, sem fila.</p>
+        <a class="botao" href="#contato">Agendar horário</a>
+      </div>
     </div>
 
-    <section id="servicos">
-      <h2>Serviços</h2>
-      <div class="grade">
-        <div class="item"><h3>Corte <span>R$ 40</span></h3><p>Tesoura ou máquina, com acabamento na navalha.</p></div>
-        <div class="item"><h3>Barba <span>R$ 30</span></h3><p>Toalha quente, modelagem e hidratação.</p></div>
-        <div class="item"><h3>Corte + barba <span>R$ 60</span></h3><p>O combo completo em uma só visita.</p></div>
-        <div class="item"><h3>Sobrancelha <span>R$ 15</span></h3><p>Limpeza e alinhamento discreto.</p></div>
-      </div>
-    </section>
+    <div class="caixa">
+      <section id="servicos">
+        <div>
+          <h2>Serviços e preços</h2>
+          <p class="sub">Veja quanto custa antes de sair de casa.</p>
+        </div>
+        <ul class="cardapio">
+          <li>
+            <div class="linha"><span class="nome">Corte</span><span class="pontos" aria-hidden="true"></span><span class="preco">R$ 40</span></div>
+            <p>Tesoura ou máquina, com acabamento na navalha.</p>
+          </li>
+          <li>
+            <div class="linha"><span class="nome">Barba</span><span class="pontos" aria-hidden="true"></span><span class="preco">R$ 30</span></div>
+            <p>Toalha quente, modelagem e hidratação.</p>
+          </li>
+          <li class="combo">
+            <div class="linha"><span class="nome">Corte + barba</span><span class="pontos" aria-hidden="true"></span><span class="preco"><span class="preco-velho"><span class="sr">de </span>R$ 70</span><span class="sr">por </span>R$ 60</span></div>
+            <p>O combo completo em uma só visita.</p>
+            <span class="economia">Economize R$ 10</span>
+          </li>
+          <li>
+            <div class="linha"><span class="nome">Sobrancelha</span><span class="pontos" aria-hidden="true"></span><span class="preco">R$ 15</span></div>
+            <p>Limpeza e alinhamento discreto.</p>
+          </li>
+        </ul>
+      </section>
 
-    <section id="horarios">
-      <h2>Horários</h2>
-      <table>
-        <tr><td>Terça a sexta</td><td>9h às 19h</td></tr>
-        <tr><td>Sábado</td><td>8h às 17h</td></tr>
-        <tr><td>Domingo e segunda</td><td>Fechado</td></tr>
-      </table>
-    </section>
+      <section id="galeria">
+        <h2>Ambiente e cortes</h2>
+        <p class="sub">Uma amostra do estilo de atendimento que o site pode mostrar.</p>
+        <div class="galeria">
+          <figure><img src="img/galeria-1.webp" width="800" height="533" loading="lazy" alt="Barbeiro aparando a barba de um cliente com tesoura"><figcaption>Barba na tesoura</figcaption></figure>
+          <figure><img src="img/galeria-2.webp" width="640" height="800" loading="lazy" alt="Barbeiro finalizando a nuca de um cliente com máquina e pente"><figcaption>Acabamento na nuca</figcaption></figure>
+          <figure><img src="img/galeria-3.webp" width="640" height="800" loading="lazy" alt="Barbearia moderna com cadeiras, espelhos redondos e luminárias pretas"><figcaption>O ambiente</figcaption></figure>
+          <figure><img src="img/galeria-4.webp" width="800" height="533" loading="lazy" alt="Barbeiro de luvas pretas fazendo o contorno da barba com navalha"><figcaption>Contorno na navalha</figcaption></figure>
+          <figure><img src="img/galeria-5.webp" width="640" height="800" loading="lazy" alt="Cliente tendo o cabelo cortado com máquina e pente"><figcaption>Degradê</figcaption></figure>
+          <figure><img src="img/galeria-6.webp" width="800" height="533" loading="lazy" alt="Fileira de cadeiras de barbeiro de couro preto diante dos espelhos"><figcaption>Cadeiras e espelhos</figcaption></figure>
+        </div>
+        <p class="credito">Fotos ilustrativas de banco de imagens (Pexels). Não são trabalhos desta barbearia, que é fictícia.</p>
+      </section>
 
-    <section id="contato" class="centro">
-      <h2>Agende pelo WhatsApp</h2>
-      <p>Rua Exemplo, 123 · Centro · Sua Cidade</p>
-      <button class="botao" id="zap" type="button">Chamar no WhatsApp</button>
-      <div id="recado" role="status"></div>
-    </section>
+      <section id="horarios">
+        <h2>Horários e local</h2>
+        <p class="sub">Veja se estamos abertos agora (horário de Brasília).</p>
+        <div class="duas">
+          <div>
+            <p class="estado" id="estado" data-estado="" role="status"><i aria-hidden="true"></i><span id="estado-texto">Verificando horário…</span></p>
+            <table id="tabela-horas">
+              <caption class="sr">Horário de funcionamento</caption>
+              <tbody>
+                <tr data-dias="2,3,4,5"><th scope="row">Terça a sexta</th><td>9h às 19h</td></tr>
+                <tr data-dias="6"><th scope="row">Sábado</th><td>8h às 17h</td></tr>
+                <tr data-dias="0,1"><th scope="row">Domingo e segunda</th><td>Fechado</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="mapa">
+            <svg viewBox="0 0 480 320" role="img" aria-label="Mapa ilustrativo com um alfinete dourado no cruzamento de duas ruas">
+              <rect width="480" height="320" fill="#1a1714"/>
+              <g fill="#221e1a"><rect x="20" y="20" width="150" height="90" rx="4"/><rect x="200" y="20" width="110" height="90" rx="4"/><rect x="340" y="20" width="120" height="90" rx="4"/><rect x="20" y="150" width="150" height="150" rx="4"/><rect x="340" y="150" width="120" height="70" rx="4"/><rect x="340" y="250" width="120" height="50" rx="4"/></g>
+              <rect x="200" y="150" width="110" height="150" rx="4" fill="#27302a"/>
+              <g stroke="#35302a" stroke-width="22" stroke-linecap="butt"><path d="M0 130H480"/><path d="M185 0V320"/><path d="M325 0V320"/><path d="M0 235 L180 235" stroke-width="12"/><path d="M330 235H480" stroke-width="12"/></g>
+              <g stroke="#6b6256" stroke-width="2" stroke-dasharray="10 12"><path d="M0 130H480"/><path d="M185 0V320"/></g>
+              <g transform="translate(185 130)"><ellipse cx="0" cy="2" rx="12" ry="4" fill="#000" opacity=".4"/><path d="M0 0C-14-15-22-27-22-38a22 22 0 0 1 44 0C22-27 14-15 0 0z" fill="#d4a24c" stroke="#141210" stroke-width="3"/><circle cx="0" cy="-38" r="8" fill="#141210"/></g>
+              <text x="40" y="100" fill="#8a7f70" font-family="Libre Franklin, Segoe UI, sans-serif" font-size="13">Rua Exemplo</text>
+              <text x="255" y="230" text-anchor="middle" fill="#9fb3a5" font-family="Libre Franklin, Segoe UI, sans-serif" font-size="13">Praça</text>
+            </svg>
+            <figcaption><strong>Rua Exemplo, 123 · Centro · Sua Cidade</strong><span>Mapa ilustrativo. O endereço é fictício.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="contato" class="centro">
+        <h2>Agende pelo WhatsApp</h2>
+        <p class="sub">Diga o serviço e o horário que prefere e confirme a conversa por lá.</p>
+        <button class="botao" id="zap" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          Chamar no WhatsApp
+        </button>
+        <div id="recado" role="status"></div>
+      </section>
+    </div>
   </main>
 
   <footer>Exemplo de portfólio. A Barbearia Navalha de Ouro não existe.</footer>
+
+  <div class="fixo"><button class="botao" id="zap-fixo" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
+    Agendar no WhatsApp</button></div>
+  <div class="toast" id="toast" aria-hidden="true"></div>
 
 <script>
   // Para um cliente real: coloque o número com 55 + DDD (só dígitos).
@@ -101,14 +259,74 @@
   const WHATSAPP = "";
   const MENSAGEM = "Olá! Quero agendar um horário.";
 
-  document.getElementById("zap").addEventListener("click", () => {
+  let temporizador;
+  function chamarWhatsApp() {
     if (WHATSAPP) {
       window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM)}`, "_blank", "noopener");
-    } else {
-      document.getElementById("recado").textContent =
-        "Demonstração: no site do cliente, este botão abre o WhatsApp.";
+      return;
     }
-  });
+    const aviso = "Demonstração: no site do cliente, este botão abre o WhatsApp.";
+    document.getElementById("recado").textContent = aviso;
+    const toast = document.getElementById("toast");
+    toast.textContent = aviso;
+    toast.classList.add("ativo");
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => toast.classList.remove("ativo"), 4500);
+  }
+  document.getElementById("zap").addEventListener("click", chamarWhatsApp);
+  document.getElementById("zap-fixo").addEventListener("click", chamarWhatsApp);
+
+  // Horário de funcionamento (0 = domingo ... 6 = sábado), em [abre, fecha) horas.
+  const HORARIOS = { 0: null, 1: null, 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [8, 17] };
+  const NOMES_DIA = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const DIAS_CURTOS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+  function agoraEmSaoPaulo(data = new Date()) {
+    const partes = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Sao_Paulo", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23"
+    }).formatToParts(data);
+    const pega = (t) => partes.find((p) => p.type === t).value;
+    return { dia: DIAS_CURTOS[pega("weekday")], minutos: Number(pega("hour")) * 60 + Number(pega("minute")) };
+  }
+
+  function hora(h) { return h + "h"; }
+
+  function situacao({ dia, minutos }) {
+    const hoje = HORARIOS[dia];
+    if (hoje && minutos >= hoje[0] * 60 && minutos < hoje[1] * 60) {
+      return { aberto: true, detalhe: "fecha às " + hora(hoje[1]) };
+    }
+    // próxima abertura
+    for (let i = hoje && minutos < hoje[0] * 60 ? 0 : 1; i <= 7; i++) {
+      const d = (dia + i) % 7;
+      if (HORARIOS[d]) {
+        const quando = i === 0 ? "hoje" : i === 1 ? "amanhã" : NOMES_DIA[d];
+        return { aberto: false, detalhe: "abre " + quando + " às " + hora(HORARIOS[d][0]) };
+      }
+    }
+  }
+
+  function atualizarHorario() {
+    const agora = agoraEmSaoPaulo();
+    document.querySelectorAll("#tabela-horas tr").forEach((tr) => {
+      const dias = tr.dataset.dias.split(",").map(Number);
+      tr.classList.toggle("hoje", dias.includes(agora.dia));
+    });
+    const s = situacao(agora);
+    const el = document.getElementById("estado");
+    el.dataset.estado = s.aberto ? "aberto" : "fechado";
+    const t = document.getElementById("estado-texto");
+    // Só mexe no texto quando a situação muda, para o leitor de tela não repetir a cada minuto.
+    const chave = `${s.aberto}|${s.detalhe}`;
+    if (t.dataset.chave === chave) return;
+    t.dataset.chave = chave;
+    t.textContent = (s.aberto ? "Aberto agora" : "Fechado agora") + " ";
+    const peq = document.createElement("small");
+    peq.textContent = "· " + s.detalhe;
+    t.appendChild(peq);
+  }
+  atualizarHorario();
+  setInterval(atualizarHorario, 60000);
 </script>
 </body>
 </html>
