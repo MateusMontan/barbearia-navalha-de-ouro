@@ -4,6 +4,11 @@ Site institucional de uma página para uma barbearia **fictícia**, feito como p
 
 ![Versão para computador](prints/computador.png)
 
+## Proposta e documentação
+
+- [Slide de proposta (PDF)](propostas/slide-proposta.pdf): resumo de uma página para apresentar ao cliente.
+- [Documento "como funciona" (PDF)](propostas/documento-como-funciona.pdf): explicação detalhada do que o projeto faz, como funciona e o que o cliente precisa fornecer.
+
 ## O que tem
 
 - Página única com foto de abertura, tabela de preços (com o combo "Corte + barba" em destaque, economia de R$ 10), galeria, horários com selo "Aberto agora" / "Fechado agora" e contato.
